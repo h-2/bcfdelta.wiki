@@ -9,5 +9,8 @@
 
 |          | Original (`.vcf.gz`) | Original (`bcf`) | SP `spvcf.gz` | Shark `.vcfshark` | POP `.popvcf.gz` | DELTA (`.vcf.gz`) | DELTA (`.bcf`) |
 |----------|----------------------|------------------|---------------|-------------------|------------------|-------------------|----------------|
-| original |          14,001 MB   |       11,788 MB  | 10,433 MB     |                   |   5,618 MB       |        5,062 MB   |  **4,312 MB**  | 
+| original |          14,001 MB   |       11,788 MB  | 10,433 MB     |       6,082 MB    |   5,618 MB       |        5,062 MB   |  **4,312 MB**  | 
 | binned   |          10,607 MB   |        8,901 MB  |  5,333 MB     |       4,332 MB    |   2,800 MB       |        2,985 MB   |  **2,553 MB**  |
+
+The "binned" version is a file where the values are bucketed to increase compressibility.
+
