@@ -1,3 +1,8 @@
+## Application notes
+
+* `spvcf` was run in lossless mode (`-n`).
+* `sav` is 2.0.1. It was run in default mode and `--phasing none`. The "sprs" mode is with `--sparse-fields` set for all fields.
+
 
 ## Dataset 1 (Uk Biobank)
 
@@ -5,14 +10,15 @@
 * internal to deCODE
 * 20KB region on chr1
 * ~500.000 samples
+* FORMAT string: `GT:AD:MD:DP:GQ:PL`
 
 
-|          | Original (`.vcf.gz`) | Original (`bcf`) | SP `spvcf.gz` | Shark `.vcfshark` | POP `.popvcf.gz` | DELTA (`.vcf.gz`) | DELTA (`.bcf`) |
-|----------|---------------------:|-----------------:|--------------:|------------------:|-----------------:|------------------:|---------------:|
-| original |          14,001 MB   |       11,788 MB  | 10,433 MB     |       6,082 MB    |   5,618 MB       |        5,062 MB   |  **4,312 MB**  | 
-| binned   |          10,607 MB   |        8,901 MB  |  5,333 MB     |       4,332 MB    |   2,800 MB       |        2,985 MB   |  **2,553 MB**  |
+|          | Original (`.vcf.gz`) | Original (`bcf`) | Savvy       | Savvy sprs   | spVCF`.gz`| Shark    | popVCF   | DELTA (`.vcf.gz`) | DELTA (`.bcf`) | 
+|----------|---------------------:|-----------------:|------------:|-------------:|----------:|---------:|---------:|------------------:|-------------------:|
+| original |          14,001 MB   |       11,788 MB  |  10,657 MB  |  10,640 MB   | 10,433 MB | 6,082 MB | 5,618 MB |        5,062 MB   |  **4,312 MB**  | 
+| binned   |          10,607 MB   |        8,901 MB  |   8,675 MB  |   8,663 MB   |  5,333 MB | 4,332 MB | 2,800 MB |        2,984 MB   |  **2,554 MB**  |
 
-The "binned" version is a file where the values are bucketed to increase compressibility. `spvcf` was run in lossless mode (`-n`).
+The "binned" version is a file where the values are bucketed to increase compressibility. 
 
 
 ## Dataset 2 (Uk Biobank / WES)
@@ -22,10 +28,9 @@ The "binned" version is a file where the values are bucketed to increase compres
 * FORMAT string: `GT:DP:AD:GQ:PL:RNC`
 
 
-|          | Original (`.vcf.gz`) | Original (`bcf`) | SP `spvcf.gz` | Shark `.vcfshark` | POP `.popvcf.gz` | DELTA (`.vcf.gz`) | DELTA (`.bcf`) |
-|----------|---------------------:|-----------------:|--------------:|------------------:|-----------------:|------------------:|---------------:|
-| original |             176 MB   |          191 MB  |     59 MB     |          97 MB    |     **26 MB**    |           46 MB   |        49 MB   | 
+|          | Original (`.vcf.gz`) | Original (`bcf`) | Savvy       | Savvy sprs   | spVCF`.gz` | Shark    | popVCF     | DELTA (`.vcf.gz`) | DELTA (`.bcf`) |
+|----------|---------------------:|-----------------:|------------:|-------------:|-----------:|---------:|-----------:|------------------:|---------------:|
+| original |         176 MB       |          191 MB  |    193 MB   |     153 MB   |     59 MB  |   97 MB  |  **26 MB** |           47 MB   |        53 MB   | 
 
-* `spvcf` was run in lossless mode (`-n`).
 * The BCF of the original is larger than the VCF.GZ of the original. This is an indicator that DELTA might not be the best compression.
 * It is still better than all other tools except POPVCF.
