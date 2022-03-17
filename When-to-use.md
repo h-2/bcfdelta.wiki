@@ -2,6 +2,7 @@
 
 * If you have many samples (>100) but the more, the better.
 * If you have mostly Integer values in your Genotype fields (e.g. `AD`, `DP`, `PL`).
+* If `.bcf` already provides an advantage over `.vcf.gz` for your files.
 
 ## Maybe use
 
