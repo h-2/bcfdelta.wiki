@@ -15,3 +15,17 @@
 The "binned" version is a file where the values are bucketed to increase compressibility. `spvcf` was run in lossless mode (`-n`).
 
 
+## Dataset 2 (Uk Biobank / WES)
+
+* internal to deCODE
+* ~200.000 samples
+* FORMAT string: `GT:DP:AD:GQ:PL:RNC`
+
+
+|          | Original (`.vcf.gz`) | Original (`bcf`) | SP `spvcf.gz` | Shark `.vcfshark` | POP `.popvcf.gz` | DELTA (`.vcf.gz`) | DELTA (`.bcf`) |
+|----------|---------------------:|-----------------:|--------------:|------------------:|-----------------:|------------------:|---------------:|
+| original |             176 MB   |          191 MB  |     59 MB     |          97 MB    |     **26 MB**    |           46 MB   |        49 MB   | 
+
+* `spvcf` was run in lossless mode (`-n`).
+* The BCF of the original is larger than the VCF.GZ of the original. This is an indicator that DELTA might not be the best compression.
+* It is still better than all other tools except POPVCF.
